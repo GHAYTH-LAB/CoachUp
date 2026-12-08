@@ -7,16 +7,17 @@ from functools import lru_cache
 
 from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
-from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
+
+if __package__ and __package__.startswith("backend."):
+    from ..models.Base import Base
+else:
+    from models.Base import Base
 
 if __package__ and __package__.startswith("backend."):
     from ..core.config import get_settings
 else:
     from core.config import get_settings
-
-
-class Base(DeclarativeBase):
-    """Base class for SQLAlchemy models."""
 
 
 @lru_cache(maxsize=1)
